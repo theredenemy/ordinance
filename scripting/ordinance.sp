@@ -31,7 +31,7 @@ public Plugin myinfo =
 	name = "ordinance",
 	author = "TheRedEnemy",
 	description = "",
-	version = "13.1.0",
+	version = "13.2.0",
 	url = "https://github.com/theredenemy/ordinance"
 };
 
@@ -79,6 +79,7 @@ public void OnPluginStart()
 	RegServerCmd("bot_say", Command_Bot_Say);
 	RegServerCmd("ord_mode", ord_mode_command);
 	RegServerCmd("pawn_state", pawn_state_cmd);
+	RegServerCmd("ord_lockserver", Command_LockServer);
 	RegConsoleCmd("say", Command_Say);
 	RegConsoleCmd("say_team", Command_Say);
 	SetConVarFlags(g_ordinance_enabled, FCVAR_NOTIFY);
@@ -169,7 +170,7 @@ public void SendPlayerData(int client, bool joined)
 }
 public void LockServer()
 {
-	char validChars[] = "qwertyuiopasdfghjklzxcvbnm";
+	char validChars[] = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890";
 	char password[16];
 	for (int i = 0; i < sizeof(password) - 1; i++)
 	{
@@ -575,4 +576,9 @@ public void OnMapStart()
 	{
 		CreateTimer(30.0, OrdPlayEnter_timer);
 	}
+}
+public Action Command_LockServer(int args)
+{
+	LockServer();
+	return Plugin_Handled;
 }

@@ -2,12 +2,12 @@
 *.smx
 /.venv
 /scripting/include
-/sourcemod-linux
-/sourcemod-win
+/sourcemod-*
 /*_archive
-sourcemod-win.zip
-sourcemod-linux.zip
+sourcemod-*.zip
+sourcemod-*.tar.gz
 build_log.txt
+latest_sourcemod.txt
 *.tar.gz
 *.zip
 *.prt

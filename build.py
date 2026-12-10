@@ -17,6 +17,7 @@ scripting_dir = os.path.join(maindir, "scripting")
 maps_dir = os.path.join(maindir, "maps")
 cfgs_dir = os.path.join(maindir, "cfg")
 dependencies_dir = os.path.join(maindir, "dependencies")
+latest_sourcemod_name = None
 
 plugin_name = "ordinance"
 
@@ -51,36 +52,59 @@ print(platform)
 
 if platform == "win32":
     dir = os.path.join(maindir, "sourcemod-win")
+    print("Getting Sourcemod Windows Latest Archive Name")
+    latest_archive = requests.get("https://sm.alliedmods.net/smdrop/1.12/sourcemod-latest-windows", allow_redirects=True).content.decode('utf-8')
+    print(latest_archive)
+    if os.path.isfile("latest_sourcemod.txt"):
+        with open("latest_sourcemod.txt" 'r', encoding='utf-8', errors='ignore') as f:
+            latest_sourcemod_name = f.read()
     compiler = os.path.join(dir, "addons", "sourcemod", "scripting", "spcomp.exe")
-    if not os.path.isfile(compiler) and os.path.isdir(dir):
+    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name:
         print("Delete :", dir)
         time.sleep(20)
         shutil.rmtree(dir)
     if not os.path.isdir(dir):
+        
         print("Downloading SourceMod Windows")
-        archive = os.path.join(maindir, "sourcemod-win.zip")
+        archive = os.path.join(maindir, latest_archive)
         os.mkdir(dir)
-        download_file("https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7262-windows.zip", archive)
+        with open("latest_sourcemod.txt", 'w', encoding='utf-8', errors='ignore') as f:
+            f.write(latest_archive)
+        download_file(f"https://sm.alliedmods.net/smdrop/1.12/{latest_archive}", archive)
         if not os.path.isfile(archive):
             sys.exit(1)
         print(f"Unpacking Archive {archive}")
         shutil.unpack_archive(archive, dir)
+        print(f"Delete : {archive}")
+        os.remove(archive)
+              
 elif platform == "linux":
     dir = os.path.join(maindir, "sourcemod-linux")
+    print("Getting Sourcemod Linux Latest Archive Name")
+    latest_archive = requests.get("https://sm.alliedmods.net/smdrop/1.12/sourcemod-latest-linux", allow_redirects=True).content.decode('utf-8')
+    if os.path.isfile("latest_sourcemod.txt"):
+        with open("latest_sourcemod.txt" 'r', encoding='utf-8', errors='ignore') as f:
+            latest_sourcemod_name = f.read()
+    
     compiler = os.path.join(dir, "addons", "sourcemod", "scripting", "spcomp")
-    if not os.path.isfile(compiler) and os.path.isdir(dir):
+    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name:
         print("Delete :", dir)
         time.sleep(20)
         shutil.rmtree(dir)
     if not os.path.isdir(dir):
         print("Downloading SourceMod Linux")
-        archive = os.path.join(maindir, "sourcemod-linux.tar.gz")
+        archive = os.path.join(maindir, latest_archive)
         os.mkdir(dir)
-        download_file("https://sm.alliedmods.net/smdrop/1.12/sourcemod-1.12.0-git7262-linux.tar.gz", archive)
+        with open("latest_sourcemod.txt", 'w', encoding='utf-8', errors='ignore') as f:
+            f.write(latest_archive)
+        
+        download_file(f"https://sm.alliedmods.net/smdrop/1.12/{latest_archive}", archive)
         if not os.path.isfile(archive):
             sys.exit(1)
         print(f"Unpacking Archive {archive}")
         shutil.unpack_archive(archive, dir)
+        print(f"Delete : {archive}")
+        os.remove(archive)
 else:
     print("Failed")
     sys.exit(1)
