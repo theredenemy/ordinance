@@ -59,7 +59,7 @@ if platform == "win32":
         with open("latest_sourcemod.txt" 'r', encoding='utf-8', errors='ignore') as f:
             latest_sourcemod_name = f.read()
     compiler = os.path.join(dir, "addons", "sourcemod", "scripting", "spcomp.exe")
-    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name:
+    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name and os.path.isdir(dir):
         print("Delete :", dir)
         time.sleep(20)
         shutil.rmtree(dir)
@@ -87,7 +87,7 @@ elif platform == "linux":
             latest_sourcemod_name = f.read()
     
     compiler = os.path.join(dir, "addons", "sourcemod", "scripting", "spcomp")
-    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name:
+    if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name and os.path.isdir(dir):
         print("Delete :", dir)
         time.sleep(20)
         shutil.rmtree(dir)
