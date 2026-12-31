@@ -31,7 +31,7 @@ public Plugin myinfo =
 	name = "ordinance",
 	author = "TheRedEnemy",
 	description = "",
-	version = "14.1.0",
+	version = "14.1.1",
 	url = "https://github.com/theredenemy/ordinance"
 };
 
@@ -44,6 +44,7 @@ public Plugin myinfo =
 public void OnPluginStart()
 {
 	AutoExecConfig(true);
+	// Init Vars
 	g_triggername = CreateConVar("pawn_trigger", "\0");
 	g_autokick = CreateConVar("pawn_autokick", "0");
 	g_ord_key = CreateConVar("ord_key", "\0");
@@ -64,13 +65,16 @@ public void OnPluginStart()
 	g_allow_spray_submit = false;
 	g_ordserveronline = false;
 	g_KvItems = new KeyValues("items_game");
+	// Make The Pawn Config
+	makePawnConfig();
+	// Hook Events
 	HookEvent("teamplay_round_start", Event_RoundStart, EventHookMode_Post);
 	HookEvent("player_spawn", Event_PlayerSpawn, EventHookMode_Post);
+	// Commands
 	RegServerCmd("pawn_submit", pawn_submit_cmd);
 	RegServerCmd("pawn_check", pawn_check_cmd);
 	RegServerCmd("pawn_clear", pawn_clear_cmd);
 	RegServerCmd("vul_text", display_vul_text_cmd);
-	makePawnConfig();
 	RegServerCmd("ord_input", ord_input_command);
 	RegServerCmd("ord_render", ord_render_command);
 	RegServerCmd("ord_clear", ord_clear_command);
@@ -87,9 +91,12 @@ public void OnPluginStart()
 	SetConVarFlags(g_ord_key, FCVAR_PROTECTED & FCVAR_NOTIFY);
 	SetConVarFlags(g_ordinance_server, FCVAR_NOTIFY);
 	SetConVarFlags(g_triggername, FCVAR_DONTRECORD);
+	// Load TF2 Item Names. Load it now because there's so many entries and it makes the server hang when you load it when you need it
+	// so load it now so it doesn't hang when switching weapons
 	LogMessage("LOADING ITEMS_GAME.TXT...");
 	if (!g_KvItems.ImportFromFile("scripts/items/items_game.txt"))
 	{
+		// if this ever triggers you're fucked
 		SetFailState("ITEMS_GAME.TXT FAILED TO LOAD");
 	}
 	else
@@ -430,6 +437,8 @@ void makePawnConfig()
 		KeyValues kv = new KeyValues("Player_Pawn");
 		kv.SetString("playername", "SERVICE MANAGER");
 		// Change This From 2099 Due to Y2K38
+		// for fucks sake this needs to be fixed at some point
+		// before 2038 at least
 		kv.SetString("date", "DECEMBER 31TH 2008");
 		kv.SetString("team", "UNKNOWN");
 		kv.SetString("weapon", "UNKNOWN");

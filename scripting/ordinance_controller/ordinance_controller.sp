@@ -42,6 +42,7 @@ public int OnModeSetResponse(Handle req, bool bFailure, bool bRequestSuccessful,
 	if (bFailure || !bRequestSuccessful || statuscode != k_EHTTPStatusCode200OK)
 	{
 		CloseHandle(req);
+		// if you're getting this check ordinance server config
 		PrintCenterTextAll("ADMIN: CANT SET MODE");
 		PrintToServer("Close Handle");
 		return 0;

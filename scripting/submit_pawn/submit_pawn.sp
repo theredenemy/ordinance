@@ -15,13 +15,14 @@ bool g_hit_vul_door;
 
 ConVar g_triggername;
 ConVar g_autokick;
-
+// Clear Pawn so a pawn that was from ask doesn't get thrown in there by accident
 void clearPawnVars()
 {
 	g_playername = "\0";
 	SetConVarString(g_triggername, "\0");
 	PrintToServer("Vars Cleared");
 }
+// Is The Pawn Alive??
 public bool IsPawnAlive()
 {
 	char state[256];
@@ -309,6 +310,7 @@ public Action pawn_check_cmd(int args)
 	}
 	else
 	{
+		// if this triggers what the fuck did you do
 		if (!StrEqual(mapname, submit_pawn_level, false))
 		{
 			if (IsMapValid(submit_pawn_level))

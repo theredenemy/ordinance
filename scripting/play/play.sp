@@ -15,6 +15,7 @@ public Action OrdPlay_Render(Handle timer)
     ServerCommand("ord_render");
     return Plugin_Continue;
 }
+// Steamworks Needs This
 public int On_Ord_Play_Response(Handle req, bool bFailure, bool bRequestSuccessful, EHTTPStatusCode statuscode)
 {
     if (bRequestSuccessful && statuscode == k_EHTTPStatusCode200OK)
@@ -37,6 +38,7 @@ public int On_Ord_Play_Response(Handle req, bool bFailure, bool bRequestSuccessf
 	PrintToServer("Close Handle");
 	return 0;
 }
+// Why??
 public Action OnPlayerRunCmd(int client, int& buttons, int& impulse, float vel[3], float angles[3], int& weapon, int& subtype, int& cmdnum, int& tickcount, int& seed, int mouse[2])
 {
     char ord_server[256];

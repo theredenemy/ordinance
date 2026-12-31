@@ -56,7 +56,8 @@ if platform == "win32":
     latest_archive = requests.get("https://sm.alliedmods.net/smdrop/1.12/sourcemod-latest-windows", allow_redirects=True).content.decode('utf-8')
     print(latest_archive)
     if os.path.isfile("latest_sourcemod.txt"):
-        with open("latest_sourcemod.txt" 'r', encoding='utf-8', errors='ignore') as f:
+        # FIX: HOW THE FUCK DID I FUCKING FORGET A FUCKING COMMA
+        with open("latest_sourcemod.txt", 'r', encoding='utf-8', errors='ignore') as f:
             latest_sourcemod_name = f.read()
     compiler = os.path.join(dir, "addons", "sourcemod", "scripting", "spcomp.exe")
     if not os.path.isfile(compiler) and os.path.isdir(dir) or not latest_sourcemod_name == latest_archive and os.path.isdir(dir) or not latest_sourcemod_name and os.path.isdir(dir):
