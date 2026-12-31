@@ -31,7 +31,7 @@ public Plugin myinfo =
 	name = "ordinance",
 	author = "TheRedEnemy",
 	description = "",
-	version = "14.0.0",
+	version = "14.1.0",
 	url = "https://github.com/theredenemy/ordinance"
 };
 

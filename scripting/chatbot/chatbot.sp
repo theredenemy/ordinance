@@ -255,6 +255,7 @@ public Action Command_Cge_Say(int args)
 
 	PrintToChatAll("\x0799CCFFcge7-193\x01 : %s", msg);
 
+	PrecacheSound(sound, true);
 	EmitSoundToAll(sound);
     PrintToServer("BOT: cge7-193: %s", msg);
     return Plugin_Handled;
