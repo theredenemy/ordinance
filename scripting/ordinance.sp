@@ -31,7 +31,7 @@ public Plugin myinfo =
 	name = "ordinance",
 	author = "TheRedEnemy",
 	description = "",
-	version = "13.2.0",
+	version = "14.0.0",
 	url = "https://github.com/theredenemy/ordinance"
 };
 
@@ -77,6 +77,7 @@ public void OnPluginStart()
 	RegServerCmd("ord_getinputs", ord_get_inputs);
 	RegServerCmd("ord_if", ord_if_command);
 	RegServerCmd("bot_say", Command_Bot_Say);
+	RegServerCmd("cge_say", Command_Cge_Say);
 	RegServerCmd("ord_mode", ord_mode_command);
 	RegServerCmd("pawn_state", pawn_state_cmd);
 	RegServerCmd("ord_lockserver", Command_LockServer);

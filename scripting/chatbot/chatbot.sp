@@ -229,3 +229,34 @@ public Action Command_Bot_Say(int args)
     return Plugin_Handled;
 
 }
+
+public Action Command_Cge_Say(int args)
+{
+	char msg[256];
+    char arg[256];
+    char sound[] = "friends/message.wav";
+    int msg_len;
+    if (args < 1)
+	{
+		return Plugin_Handled;
+	}
+	
+	for (int i = 1; i <= args; i++)
+	{
+		
+		GetCmdArg(i, arg, sizeof(arg));
+		msg_len = strlen(msg);
+		if (msg_len > 0)
+		{
+			StrCat(msg, sizeof(msg), " ");
+		}
+        StrCat(msg, sizeof(msg), arg);
+    }
+
+	PrintToChatAll("\x0799CCFFcge7-193\x01 : %s", msg);
+
+	EmitSoundToAll(sound);
+    PrintToServer("BOT: cge7-193: %s", msg);
+    return Plugin_Handled;
+
+}
