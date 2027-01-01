@@ -31,7 +31,7 @@ public Plugin myinfo =
 	name = "ordinance",
 	author = "TheRedEnemy",
 	description = "",
-	version = "14.1.1",
+	version = "14.1.2",
 	url = "https://github.com/theredenemy/ordinance"
 };
 
@@ -473,7 +473,7 @@ public int CheckOrdServer_OnTimer(Handle hRequest, bool bFailure, bool bRequestS
 		}
 		g_ordserveronline = false;
 		CloseHandle(hRequest);
-		PrintToServer("Close Handle");
+		//PrintToServer("Close Handle");
 		return 0;
 	}
 	int HTTP_BodySize = 0;
@@ -482,7 +482,7 @@ public int CheckOrdServer_OnTimer(Handle hRequest, bool bFailure, bool bRequestS
 	{
 		PrintToServer("Response Is Empty or failed to read size");
 		CloneHandle(hRequest);
-		PrintToServer("Close Handle");
+		//PrintToServer("Close Handle");
 		return 0;
 	}
 	
